@@ -1,0 +1,32 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: {
+    displayName: "New User",
+    email: "newuser@example.com"
+  })
+}
+
+query GetMoviesByGenre @auth(level: PUBLIC) {
+  movies(where: { genres: { includes: "Action" } }) {
+    id
+    title
+    year
+  }
+}
+
+mutation UpdateMovieList @auth(level: USER) {
+  movieList_update(
+    key: { id: "123e4567-e89b-12d3-a456-426614174000" }
+    data: {
+      name: "Updated List Name"
+      isPublic: true
+    }
+  )
+}
+
+query ListPublicMovieLists @auth(level: PUBLIC) {
+  movieLists(where: { isPublic: { eq: true } }) {
+    id
+    name
+    description
+  }
+}

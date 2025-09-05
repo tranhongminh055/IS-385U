@@ -1,30 +1,40 @@
 // Lấy các phần tử DOM
 const modal = document.getElementById('modal');
 const modalTitle = document.getElementById('modal-title');
-const modalInput = document.getElementById('modal-input');
 const modalForm = document.getElementById('modal-form');
 const closeModal = document.getElementById('close-modal');
 
 // Các phần tử thông tin
-const userName = document.getElementById('no-update');
+const userName = document.getElementById('user-name');
 const userEmail = document.getElementById('user-email');
 const userPhone = document.getElementById('user-phone');
 const bankName = document.getElementById('bank-name');
 const bankAccount = document.getElementById('bank-account');
 const shippingAddress = document.getElementById('shipping-address');
 
+// Các trường trong modal
+const modalName = document.getElementById('modal-name');
+const modalEmail = document.getElementById('modal-email');
+const modalPhone = document.getElementById('modal-phone');
+const modalBankName = document.getElementById('modal-bank-name');
+const modalBankAccount = document.getElementById('modal-bank-account');
+const modalShippingAddress = document.getElementById('modal-shipping-address');
+
 // Nút chỉnh sửa
 const editUserInfo = document.getElementById('edit-user-info');
-const editBankInfo = document.getElementById('edit-bank-info');
-const editShippingInfo = document.getElementById('edit-shipping-info');
-
-// Biến lưu trạng thái chỉnh sửa
-let currentEditField = null;
 
 // Hàm mở modal
-function openModal(title, currentValue) {
-  modalTitle.textContent = title;
-  modalInput.value = currentValue;
+function openModal() {
+  modalTitle.textContent = "Chỉnh sửa thông tin";
+
+  // Điền thông tin hiện tại vào modal
+  modalName.value = userName.textContent;
+  modalEmail.value = userEmail.textContent;
+  modalPhone.value = userPhone.textContent;
+  modalBankName.value = bankName.textContent;
+  modalBankAccount.value = bankAccount.textContent;
+  modalShippingAddress.value = shippingAddress.textContent;
+
   modal.style.display = 'flex';
 }
 
@@ -36,23 +46,28 @@ function closeModalHandler() {
 // Xử lý lưu thay đổi
 modalForm.addEventListener('submit', function (event) {
   event.preventDefault();
-  const newValue = modalInput.value;
 
-  if (currentEditField) {
-    currentEditField.textContent = newValue;
+  // Cập nhật thông tin trên giao diện
+  userName.textContent = modalName.value;
+  userEmail.textContent = modalEmail.value;
+  userPhone.textContent = modalPhone.value;
+  bankName.textContent = modalBankName.value;
+  bankAccount.textContent = modalBankAccount.value;
+  shippingAddress.textContent = modalShippingAddress.value;
 
-    // Cập nhật thông tin trong localStorage
-    const userInfo = JSON.parse(localStorage.getItem("userInfo")) || {};
-    if (currentEditField === userName) userInfo.name = newValue;
-    if (currentEditField === userEmail) userInfo.email = newValue;
-    if (currentEditField === userPhone) userInfo.phone = newValue;
-    if (currentEditField === bankName) userInfo.bankName = newValue;
-    if (currentEditField === bankAccount) userInfo.bankAccount = newValue;
-    if (currentEditField === shippingAddress) userInfo.shippingAddress = newValue;
+  // Lưu thông tin vào localStorage
+  const userInfo = {
+    name: modalName.value,
+    email: modalEmail.value,
+    phone: modalPhone.value,
+    bankName: modalBankName.value,
+    bankAccount: modalBankAccount.value,
+    shippingAddress: modalShippingAddress.value,
+  };
 
-    localStorage.setItem("userInfo", JSON.stringify(userInfo));
-  }
+  localStorage.setItem("userInfo", JSON.stringify(userInfo));
 
+  // Đóng modal
   closeModalHandler();
 });
 
@@ -60,22 +75,7 @@ modalForm.addEventListener('submit', function (event) {
 closeModal.addEventListener('click', closeModalHandler);
 
 // Xử lý chỉnh sửa thông tin người dùng
-editUserInfo.addEventListener('click', function () {
-  currentEditField = userName;
-  openModal('Thay đổi thông tin người dùng', userName.textContent);
-});
-
-// Xử lý chỉnh sửa liên kết ngân hàng
-editBankInfo.addEventListener('click', function () {
-  currentEditField = bankName;
-  openModal('Thay đổi liên kết ngân hàng', bankName.textContent);
-});
-
-// Xử lý chỉnh sửa địa chỉ giao hàng
-editShippingInfo.addEventListener('click', function () {
-  currentEditField = shippingAddress;
-  openModal('Thay đổi địa chỉ giao hàng', shippingAddress.textContent);
-});
+editUserInfo.addEventListener('click', openModal);
 
 // Tự động cập nhật thông tin từ localStorage khi tải trang
 document.addEventListener('DOMContentLoaded', function () {

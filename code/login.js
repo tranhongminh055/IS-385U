@@ -47,3 +47,8 @@ document.getElementById('login-form').addEventListener('submit', function(event)
     alert('Tên đăng nhập hoặc mật khẩu không đúng!');
   }
 });
+
+function handleCredentialResponse(response) {
+  console.log("Encoded JWT ID token: " + response.credential);
+  // Gửi mã JWT này đến máy chủ để xác thực
+}
