@@ -1,0 +1,65 @@
+body {
+  background: #f5f6fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.auth-container {
+  max-width: 400px;
+  margin: 60px auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  padding: 32px 28px 24px 28px;
+}
+h2 {
+  text-align: center;
+  color: #e60012;
+  margin-bottom: 28px;
+}
+.form-group {
+  margin-bottom: 22px;
+}
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+}
+input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border 0.2s;
+}
+input[type="email"]:focus {
+  border-color: #e60012;
+  outline: none;
+}
+.btn-auth {
+  width: 100%;
+  padding: 12px 0;
+  background: #e60012;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 14px;
+}
+.btn-auth:hover {
+  background: #b8000f;
+}
+.auth-links {
+  text-align: center;
+}
+.auth-links a {
+  color: #e60012;
+  text-decoration: none;
+  font-size: 15px;
+}
+.auth-links a:hover {
+  text-decoration: underline;
+}
